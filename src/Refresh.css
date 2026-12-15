@@ -386,6 +386,122 @@ h1 {
 .team-caption .status-dot {
   margin-right: 6px;
 }
+.live {
+  display: grid;
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  background: #20261e;
+  color: #f5f2e9;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 20px;
+  margin-bottom: clamp(48px, 7vw, 96px);
+}
+.live-copy {
+  padding-left: 1vw;
+}
+.live-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c8e2ae;
+  font-size: 14px;
+  font-weight: 550;
+}
+.live h2 {
+  margin: 16px 0;
+  font-size: clamp(42px, 4.65vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-weight: 620;
+}
+.live p {
+  color: #d3d9ce;
+  max-width: 38ch;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.live-download {
+  margin-top: 26px;
+  background: #c8e2ae;
+  color: #20261e;
+  border-color: transparent;
+  font-size: 14px;
+}
+.live-download:hover {
+  background: #d9eec6;
+  border-color: transparent;
+}
+.live small {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #bdc5b7;
+}
+.live-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #161a14;
+  border-radius: 12px;
+}
+.live-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.live-play {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: none;
+  padding: 0;
+  background: transparent;
+  container-type: inline-size;
+}
+.live-play span {
+  position: absolute;
+  left: 73%;
+  top: 25%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.5cqw, 12px);
+  padding: clamp(9px, 2cqw, 15px) clamp(12px, 3cqw, 24px);
+  border-radius: 99px;
+  white-space: nowrap;
+  font-size: clamp(12px, 2.5cqw, 16px);
+  font-weight: 600;
+  color: #f5f2e9;
+  background: #20261e;
+  transition: background-color 180ms;
+}
+.live-play:hover span {
+  background: #374332;
+}
+.live-play time {
+  font-size: 0.9em;
+  color: #c8e2ae;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 340px) {
+  .live-play time {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .live {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .live-copy {
+    padding-left: 0;
+  }
+  .live p {
+    max-width: 55ch;
+    font-size: 15px;
+  }
+}
 .showcase-head {
   display: flex;
   align-items: center;

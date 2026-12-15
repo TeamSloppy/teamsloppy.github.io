@@ -4,7 +4,8 @@ import { Sloppie, type Shape } from './components/Sloppie'
 import { CapabilitiesSection } from './components/CapabilitiesSection'
 import { ConnectedWorkSection } from './components/ConnectedWorkSection'
 import { InstallCommand } from './components/InstallCommand'
-import { iosAppStoreUrl, macDownloadUrl, releaseUrl } from './downloads'
+import { LiveSection } from './components/LiveSection'
+import { iosAppStoreUrl, macChecksumUrl, macDownloadUrl, macVersion } from './downloads'
 import {
   allEditorial,
   blogPosts,
@@ -32,9 +33,9 @@ function SiteHeader() {
         Skip to main content
       </a>
       <div className="refresh-announcement">
-        <a href="/#sloppies">
+        <a href="/#live">
           <span>New</span>
-          Meet your new teammates. Sloppies are here.
+          Meet Sloppy Live for Mac
           <Arrow />
         </a>
       </div>
@@ -199,6 +200,8 @@ function HomePage() {
         </div>
       </section>
 
+      <LiveSection />
+
       <section id="product" className="product-showcase refresh-container">
         <div className="showcase-head">
           <span>One workspace. Your whole team.</span>
@@ -351,7 +354,7 @@ function HomePage() {
           <article>
             <div className="download-top">
               <DownloadIcon />
-              <span>v2.5.0</span>
+              <span>v{macVersion}</span>
             </div>
             <h3>Sloppy for macOS</h3>
             <p>macOS 26+ · Apple silicon & Intel · Signed & notarized DMG</p>
@@ -364,7 +367,7 @@ function HomePage() {
             </a>
             <a
               className="checksum-link"
-              href={`${releaseUrl}/download/v2.5.1/SHA256SUMS.txt`}
+              href={macChecksumUrl}
             >
               Verify checksum <Arrow external />
             </a>
@@ -537,6 +540,7 @@ function SiteFooter() {
         <div>
           <strong>Product</strong>
           <a href="/#product">Overview</a>
+          <a href="/#live">Sloppy Live</a>
           <a href="/#capabilities">Memory, JEV & Mesh</a>
           <a href="/#long-chats">Long Chats</a>
           <a href="/#console">Console</a>
@@ -574,6 +578,10 @@ function SiteFooter() {
 
 function App() {
   useEffect(() => {
+    // The browser can resolve the initial fragment before React mounts the page.
+    const section = document.getElementById(window.location.hash.slice(1))
+    section?.scrollIntoView({ behavior: 'instant' })
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
